@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            color: #2d3748;
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #ffffff;
+            padding: 24px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .sidebar h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4f46e5;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .kategori {
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+
+        .kategori:hover {
+            background: #f1f5f9;
+            color: #4f46e5;
+        }
+
+        .kategori.aktif {
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .icerik {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+            background: #f0f2f5;
+        }
+
+        .icerik h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #1e293b;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 14px;
+        }
+
+        .kart {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            color: #2d3748;
+            border: 1px solid #e2e8f0;
+        }
+
+        .kart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: #c7d2fe;
+        }
+
+        .kart img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .kart .isim {
+            font-size: 12px;
+            font-weight: 500;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🔗 Link Hub</h2>
+    <div class="kategori aktif" onclick="goster('sosyal', this)">📱 Sosyal Medya</div>
+    <div class="kategori" onclick="goster('muzik', this)">🎵 Müzik</div>
+    <div class="kategori" onclick="goster('haber', this)">📰 Haberler</div>
+    <div class="kategori" onclick="goster('spor', this)">⚽ Spor</div>
+    <div class="kategori" onclick="goster('video', this)">🎬 Video</div>
+    <div class="kategori" onclick="goster('alisveris', this)">🛍️ Alışveriş</div>
+    <div class="kategori" onclick="goster('oyun', this)">🎮 Oyun</div>
+    <div class="kategori" onclick="goster('teknoloji', this)">💻 Teknoloji</div>
+    <div class="kategori" onclick="goster('finans', this)">💰 Finans</div>
+    <div class="kategori" onclick="goster('yapay_zeka', this)">🤖 Yapay Zeka</div>
+</div>
+
+<div class="icerik">
+    <h1 id="baslik">📱 Sosyal Medya</h1>
+    <div class="grid" id="grid"></div>
+</div>
+
+<script>
+    function logo(domain) {
+        return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+    }
+
+    const siteler = {
+        sosyal: [
+            { isim: "Instagram", logo: logo("instagram.com"), url: "https://instagram.com" },
+            { isim: "Twitter", logo: logo("twitter.com"), url: "https://twitter.com" },
+            { isim: "Facebook", logo: logo("facebook.com"), url: "https://facebook.com" },
+            { isim: "TikTok", logo: logo("tiktok.com"), url: "https://tiktok.com" },
+            { isim: "LinkedIn", logo: logo("linkedin.com"), url: "https://linkedin.com" },
+            { isim: "Reddit", logo: logo("reddit.com"), url: "https://reddit.com" },
+            { isim: "Pinterest", logo: logo("pinterest.com"), url: "https://pinterest.com" },
+            { isim: "Snapchat", logo: logo("snapchat.com"), url: "https://snapchat.com" },
+        ],
+        muzik: [
+            { isim: "Spotify", logo: logo("spotify.com"), url: "https://spotify.com" },
+            { isim: "YouTube Music", logo: logo("music.youtube.com"), url: "https://music.youtube.com" },
+            { isim: "SoundCloud", logo: logo("soundcloud.com"), url: "https://soundcloud.com" },
+            { isim: "Deezer", logo: logo("deezer.com"), url: "https://deezer.com" },
+        ],
+        haber: [
+            { isim: "NTV", logo: logo("ntv.com.tr"), url: "https://ntv.com.tr" },
+            { isim: "CNN Türk", logo: logo("cnnturk.com"), url: "https://cnnturk.com" },
+            { isim: "Habertürk", logo: logo("haberturk.com"), url: "https://haberturk.com" },
+            { isim: "Sabah", logo: logo("sabah.com.tr"), url: "https://sabah.com.tr" },
+            { isim: "Milliyet", logo: logo("milliyet.com.tr"), url: "https://milliyet.com.tr" },
+            { isim: "TRT Haber", logo: logo("trthaber.com"), url: "https://trthaber.com" },
+            { isim: "A Haber", logo: logo("ahaber.com.tr"), url: "https://ahaber.com.tr" },
+            { isim: "Fox Haber", logo: logo("foxhaber.com.tr"), url: "https://foxhaber.com.tr" },
+            { isim: "Sözcü", logo: logo("sozcu.com.tr"), url: "https://sozcu.com.tr" },
+            { isim: "Hürriyet", logo: logo("hurriyet.com.tr"), url: "https://hurriyet.com.tr" },
+        ],
+        spor: [
+            { isim: "Mackolik", logo: logo("mackolik.com"), url: "https://mackolik.com" },
+            { isim: "Transfermarkt", logo: logo("transfermarkt.com.tr"), url: "https://transfermarkt.com.tr" },
+            { isim: "FlashScore", logo: logo("flashscore.com.tr"), url: "https://flashscore.com.tr" },
+            { isim: "Sporx", logo: logo("sporx.com"), url: "https://sporx.com" },
+            { isim: "NTV Spor", logo: logo("ntvspor.net"), url: "https://ntvspor.net" },
+            { isim: "ESPN", logo: logo("espn.com"), url: "https://espn.com" },
+            { isim: "UEFA", logo: logo("uefa.com"), url: "https://uefa.com" },
+        ],
+        video: [
+            { isim: "YouTube", logo: logo("youtube.com"), url: "https://youtube.com" },
+            { isim: "Netflix", logo: logo("netflix.com"), url: "https://netflix.com" },
+            { isim: "Twitch", logo: logo("twitch.tv"), url: "https://twitch.tv" },
+            { isim: "BluTV", logo: logo("blutv.com"), url: "https://blutv.com" },
+            { isim: "Disney+", logo: logo("disneyplus.com"), url: "https://disneyplus.com" },
+            { isim: "Gain", logo: logo("gain.tv"), url: "https://gain.tv" },
+            { isim: "TOD", logo: logo("tod.tv"), url: "https://tod.tv" },
+        ],
+        alisveris: [
+            { isim: "Trendyol", logo: logo("trendyol.com"), url: "https://trendyol.com" },
+            { isim: "Hepsiburada", logo: logo("hepsiburada.com"), url: "https://hepsiburada.com" },
+            { isim: "Amazon", logo: logo("amazon.com.tr"), url: "https://amazon.com.tr" },
+            { isim: "n11", logo: logo("n11.com"), url: "https://n11.com" },
+            { isim: "Çiçeksepeti", logo: logo("ciceksepeti.com"), url: "https://ciceksepeti.com" },
+        ],
+        oyun: [
+            { isim: "Steam", logo: logo("steampowered.com"), url: "https://store.steampowered.com" },
+            { isim: "Epic Games", logo: logo("epicgames.com"), url: "https://epicgames.com" },
+            { isim: "Riot Games", logo: logo("riotgames.com"), url: "https://riotgames.com" },
+            { isim: "Xbox", logo: logo("xbox.com"), url: "https://xbox.com" },
+            { isim: "PlayStation", logo: logo("playstation.com"), url: "https://playstation.com" },
+            { isim: "GOG", logo: logo("gog.com"), url: "https://gog.com" },
+        ],
+        teknoloji: [
+            { isim: "GitHub", logo: logo("github.com"), url: "https://github.com" },
+            { isim: "Stack Overflow", logo: logo("stackoverflow.com"), url: "https://stackoverflow.com" },
+            { isim: "Medium", logo: logo("medium.com"), url: "https://medium.com" },
+            { isim: "Webrazzi", logo: logo("webrazzi.com"), url: "https://webrazzi.com" },
+            { isim: "Shiftdelete", logo: logo("shiftdelete.net"), url: "https://shiftdelete.net" },
+            { isim: "Hacker News", logo: logo("news.ycombinator.com"), url: "https://news.ycombinator.com" },
+        ],
+        finans: [
+            { isim: "Döviz.com", logo: logo("doviz.com"), url: "https://doviz.com" },
+            { isim: "Investing", logo: logo("tr.investing.com"), url: "https://tr.investing.com" },
+            { isim: "Borsa İstanbul", logo: logo("borsaistanbul.com"), url: "https://borsaistanbul.com" },
+            { isim: "Mynet Finans", logo: logo("finans.mynet.com"), url: "https://finans.mynet.com" },
+            { isim: "CoinMarketCap", logo: logo("coinmarketcap.com"), url: "https://coinmarketcap.com" },
+            { isim: "Binance", logo: logo("binance.com"), url: "https://binance.com" },
+        ],
+        yapay_zeka: [
+            { isim: "ChatGPT", logo: logo("openai.com"), url: "https://chat.openai.com" },
+            { isim: "Claude", logo: logo("claude.ai"), url: "https://claude.ai" },
+            { isim: "Gemini", logo: logo("gemini.google.com"), url: "https://gemini.google.com" },
+            { isim: "Midjourney", logo: logo("midjourney.com"), url: "https://midjourney.com" },
+            { isim: "Perplexity", logo: logo("perplexity.ai"), url: "https://perplexity.ai" },
+            { isim: "Hugging Face", logo: logo("huggingface.co"), url: "https://huggingface.co" },
+        ],
+    };
+
+    const basliklar = {
+        sosyal: "📱 Sosyal Medya",
+        muzik: "🎵 Müzik",
+        haber: "📰 Haberler",
+        spor: "⚽ Spor",
+        video: "🎬 Video",
+        alisveris: "🛍️ Alışveriş",
+        oyun: "🎮 Oyun",
+        teknoloji: "💻 Teknoloji",
+        finans: "💰 Finans",
+        yapay_zeka: "🤖 Yapay Zeka",
+    };
+
+    function goster(kategori, el) {
+        document.querySelectorAll('.kategori').forEach(k => k.classList.remove('aktif'));
+        el.classList.add('aktif');
+        document.getElementById('baslik').textContent = basliklar[kategori];
+        const grid = document.getElementById('grid');
+        grid.innerHTML = '';
+        siteler[kategori].forEach(site => {
+            grid.innerHTML += `
+                <a class="kart" href="${site.url}" target="_blank">
+                    <img src="${site.logo}" alt="${site.isim}">
+                    <div class="isim">${site.isim}</div>
+                </a>`;
+        });
+    }
+
+    goster('sosyal', document.querySelector('.kategori.aktif'));
+</script>
+
+</body>
+</html>
